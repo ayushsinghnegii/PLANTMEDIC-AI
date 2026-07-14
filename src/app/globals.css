@@ -1,0 +1,301 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-anton);
+  --font-mono: var(--font-inter);
+
+  /* ---- PlantMedic earthy palette ---- */
+  --color-forest: #01472e;
+  --color-sage: #ccd5ae;
+  --color-olive: #e9edc9;
+  --color-cream: #fefae0;
+  --color-moss: #a3b18a;
+  --color-forest-soft: #01472ecc;
+
+  /* shadcn tokens mapped to palette */
+  --color-background: var(--cream);
+  --color-foreground: var(--forest);
+  --color-card: #ffffff;
+  --color-card-foreground: var(--forest);
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--forest);
+  --color-primary: var(--forest);
+  --color-primary-foreground: var(--cream);
+  --color-secondary: var(--olive);
+  --color-secondary-foreground: var(--forest);
+  --color-muted: var(--olive);
+  --color-muted-foreground: #4a5a3a;
+  --color-accent: var(--sage);
+  --color-accent-foreground: var(--forest);
+  --color-destructive: #8a1c1c;
+  --color-destructive-foreground: #fefae0;
+  --color-border: #d8dcb8;
+  --color-input: #d8dcb8;
+  --color-ring: var(--forest);
+  --color-chart-1: #01472e;
+  --color-chart-2: #a3b18a;
+  --color-chart-3: #ccd5ae;
+  --color-chart-4: #e9edc9;
+  --color-chart-5: #6b7d4f;
+
+  --radius-sm: 0.75rem;
+  --radius-md: 1.5rem;
+  --radius-lg: 2.5rem;
+  --radius-xl: 5rem;
+
+  /* Motion signature */
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    /* Framer Motion's useScroll({ target }) uses <html> as the default scroll
+       container and warns "Please ensure that the container has a non-static
+       position" when it is position: static. Making <html> relative silences
+       the warning and lets scroll-offset measurement work correctly without
+       changing the visual layout. */
+    position: relative;
+  }
+  body {
+    @apply bg-cream text-foreground;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--forest);
+    color: var(--cream);
+  }
+}
+
+/* ----------------------------------------------------------------
+   Typography utilities
+-----------------------------------------------------------------*/
+@layer utilities {
+  .font-display {
+    font-family: var(--font-anton), Impact, sans-serif;
+    font-weight: 400;
+    line-height: 0.75;
+    letter-spacing: -0.04em;
+  }
+  .label-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-weight: 700;
+    font-size: 0.6875rem;
+  }
+  .label-eyebrow-lg {
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    font-weight: 700;
+    font-size: 0.75rem;
+  }
+  .tracking-mega {
+    letter-spacing: 0.2em;
+  }
+  /* Custom scrollbar */
+  .pm-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .pm-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .pm-scroll::-webkit-scrollbar-thumb {
+    background: var(--moss);
+    border-radius: 999px;
+  }
+  .pm-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--forest);
+  }
+}
+
+/* ----------------------------------------------------------------
+   Reveal-on-scroll — translateY(100px) + opacity, premium easing
+-----------------------------------------------------------------*/
+.pm-reveal {
+  opacity: 0;
+  transform: translateY(100px);
+  transition:
+    opacity 1.2s var(--ease-premium),
+    transform 1.2s var(--ease-premium);
+  will-change: opacity, transform;
+}
+.pm-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Letter staggered reveal for hero */
+.pm-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(120%) rotate(8deg);
+  transition:
+    opacity 0.9s var(--ease-premium),
+    transform 1s var(--ease-premium);
+  will-change: opacity, transform;
+}
+.pm-letter.is-visible {
+  opacity: 1;
+  transform: translateY(0) rotate(0deg);
+}
+
+/* Floating organic cards */
+@keyframes pm-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+.pm-float {
+  animation: pm-float 6s ease-in-out infinite;
+}
+.pm-float-slow {
+  animation: pm-float 9s ease-in-out infinite;
+}
+
+/* Soft pulsing scan ring for the detection zone */
+@keyframes pm-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.pm-pulse-ring::before,
+.pm-pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--forest);
+  animation: pm-pulse-ring 2.6s var(--ease-premium) infinite;
+}
+.pm-pulse-ring::after {
+  animation-delay: 1.3s;
+}
+
+/* Scanning line for the analyzing state */
+@keyframes pm-scan-line {
+  0% {
+    top: 0%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+.pm-scan-line {
+  animation: pm-scan-line 1.8s ease-in-out infinite alternate;
+}
+
+/* Marquee for ticker */
+@keyframes pm-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.pm-marquee {
+  animation: pm-marquee 32s linear infinite;
+}
+
+/* Premium range slider — for the Explainable AI overlay-intensity control.
+   Uses the --pm-range-progress CSS var (set inline by React to e.g. "70%")
+   so the filled portion of the track matches the slider value. */
+.pm-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    #ccd5ae 0%,
+    #ccd5ae var(--pm-range-progress, 50%),
+    rgba(254, 250, 224, 0.12) var(--pm-range-progress, 50%),
+    rgba(254, 250, 224, 0.12) 100%
+  );
+}
+.pm-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #fefae0;
+  border: 3px solid #ccd5ae;
+  box-shadow: 0 0 12px rgba(204, 213, 174, 0.6);
+  transition: transform 0.2s var(--ease-premium);
+}
+.pm-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+.pm-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #fefae0;
+  border: 3px solid #ccd5ae;
+  box-shadow: 0 0 12px rgba(204, 213, 174, 0.6);
+  transition: transform 0.2s var(--ease-premium);
+}
+.pm-range::-moz-range-thumb:hover {
+  transform: scale(1.15);
+}
+.pm-range:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Blink-comparison Zap icon flicker */
+@keyframes pm-blink-zap {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .pm-reveal,
+  .pm-letter {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .pm-float,
+  .pm-float-slow,
+  .pm-marquee,
+  .pm-pulse-ring::before,
+  .pm-pulse-ring::after,
+  .pm-scan-line {
+    animation: none !important;
+  }
+}

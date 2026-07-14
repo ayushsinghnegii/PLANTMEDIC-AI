@@ -1,0 +1,20 @@
+{
+  "functions": {
+    "src/app/api/detect/route.ts": {
+      "maxDuration": 60,
+      "memory": 1024
+    },
+    "src/app/api/report/route.ts": {
+      "maxDuration": 30
+    },
+    "src/app/api/explainable/route.ts": {
+      "maxDuration": 30
+    },
+    "src/app/api/treatment-plan/route.ts": {
+      "maxDuration": 30
+    },
+    "src/app/api/spray-recommendation/route.ts": {
+      "maxDuration": 30
+    }
+  }
+}
